@@ -6,7 +6,7 @@ Never edit `<tool>.toml` (`kotachi.toml` / `jakiri.toml`) or the `<tool> { }` bl
 
 ## Built-in packs & meta-annotations
 
-- Both tools ship 43 built-in JVM/Kotlin ecosystem packs covering Spring (Core/Web/Data/AI/Retry/Security/Batch), Resilience4j, Kora, Jakarta EE, Micronaut, Quarkus, Hibernate/JPA, Jackson, Gson, Moshi, MapStruct, Bukkit/Paper, JUnit, Mockito, Kotlin stdlib/coroutines/serialization, Koin, Kotest/MockK, Clikt, Ktor, Firebase, GraalVM Native Image, Android/Room/Compose, and Gradle.
+- Both tools ship more than 40 built-in JVM/Kotlin ecosystem packs covering Spring (Core/Web/Data/AI/Retry/Security/Batch), Resilience4j, Kora, Jakarta EE, Micronaut, Quarkus, Hibernate/JPA, Jackson, Gson, Moshi, MapStruct, Bukkit/Paper, JUnit, Mockito, Kotlin stdlib/coroutines/serialization, Koin, Kotest/MockK, Clikt, Ktor, Firebase, Android/Room/Compose, and Gradle. jakiri also has one for GraalVM Native Image.
 - Root detection uses a positive allowlist with transitive composed meta-annotation resolution (`meta_annotations = "all"` by default; `"project"` restricts expansion to project-declared annotations, `"off"` disables it).
 - Disable individual built-in packs with `disable_models = ["spring", ...]` in `<tool>.toml` or `disableModels` in the Gradle settings block.
 
