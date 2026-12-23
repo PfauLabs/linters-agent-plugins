@@ -80,7 +80,7 @@ Like kotachi, the Gradle plugin (`io.pfaulabs.jakiri` in `settings.gradle(.kts)`
 - With Homebrew: `brew install PfauLabs/tap/korsai`, `brew install PfauLabs/tap/kotachi` or `brew install PfauLabs/tap/jakiri`.
 - Without it (macOS and Linux): `curl -LsSf https://github.com/PfauLabs/<korsai|kotachi|jakiri>/releases/latest/download/install.sh | sh`. The installer links the tool into `~/.local/bin`. If that directory is not on the `PATH`, call `~/.local/bin/<tool>` for now and tell the user which line to add to their shell profile.
 - With Nix (korsai and tsuka, backed by `pfaulabs.cachix.org`): `nix run github:PfauLabs/korsai -- check .` or `nix profile install github:PfauLabs/korsai` (same for `tsuka`). On NixOS, prefer Nix over `install.sh`.
-- On Windows (korsai): download `korsai-<version>-x86_64-pc-windows-msvc.zip` from `https://github.com/PfauLabs/korsai/releases/latest`, unpack it, and put its `bin/` directory on `PATH`.
+- On Windows (korsai), in PowerShell: `irm https://github.com/PfauLabs/korsai/releases/latest/download/install.ps1 | iex`. It installs into `%LOCALAPPDATA%\korsai` and adds that install to the user `PATH`, which a new terminal picks up.
 - If none of the above works because the tool has no release for this platform, tell the user and skip it.
 
 korsai ships prebuilt for macOS (arm64, x64), Linux with glibc 2.28 or newer (x64, arm64), and Windows (x64), and carries its own `rustc`, so the project needs no nightly toolchain. On Alpine (musl) there is no prebuilt korsai: tell the user and skip it. kotachi runs wherever the JDK does, and Android builds need the Android SDK (`ANDROID_HOME`), as Gradle itself does.
