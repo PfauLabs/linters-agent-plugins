@@ -49,7 +49,7 @@ Close a finding with a real fix, a suppression with a true reason, or a question
 - moving code under a path the linter skips (`generated/`, `vendor/`, test directories), or marking it `@generated`;
 - looser types (`any`, `unknown`, `Any`) or casts that hide what the checker sees;
 - replacing a check that only a bug can fail (an index, an `unwrap`, a `!!`) with code that skips that case or takes a default: the bug goes quiet instead of away;
-- `--only`, `--ignore`, `--profile`, `--ignore-profile` or `--baseline` without the user asking, or an edit to `tsuka.toml`, kotachi's settings (`kotachi.toml`, or the `kotachi { }` block in `settings.gradle(.kts)`), jakiri's settings (`jakiri.toml`, or the `jakiri { }` block in `settings.gradle(.kts)`) or korsai's settings (`[workspace.metadata.korsai]` in `Cargo.toml`);
+- `--only`, `--ignore`, `--profile`, `--ignore-profile` or `--baseline` without the user asking, or an edit to `tsuka.toml`, kotachi's settings (`kotachi.toml`, or the `kotachi { }` block in `settings.gradle(.kts)`), jakiri's settings (`jakiri.toml`, or the `jakiri { }` block in `settings.gradle(.kts)`) or korsai's settings (`[workspace.metadata.korsai]` or `[package.metadata.korsai]` in any `Cargo.toml`, or `korsai.toml`);
 - a suppression whose reason is made up, vague ("needed", "intentional") or only restates the rule.
 
 If the honest fix is too big for now, say so and leave the finding open.
