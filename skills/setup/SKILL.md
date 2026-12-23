@@ -26,7 +26,7 @@ For each linter, compare the installed version with the latest release:
 
 | Linter | Installed | Latest |
 |---|---|---|
-| tsuka | `npx tsuka --version` in the directory with the dev dependency | `npm view @pfaulabs/tsuka version` |
+| tsuka | `npx --no -- @pfaulabs/tsuka --version` in the directory with the `package.json`; it fails when tsuka is not installed | `npm view @pfaulabs/tsuka version` |
 | korsai, kotachi, jakiri | `<tool> --version` | `curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/PfauLabs/<tool>/releases/latest`, which ends in `/tag/v<version>` |
 
 For kotachi and jakiri, look in `settings.gradle(.kts)` first: if its `plugins { }` block applies `io.pfaulabs.kotachi` or `io.pfaulabs.jakiri`, that is the install, and the version there is the release it runs. On a Maven build, look for `jakiri-maven-plugin` or `jakiri-maven4-plugin` in the root `pom.xml` in the same way.
@@ -113,7 +113,7 @@ Before you cross a minor version, such as 0.2 to 0.3, read the `Changed` section
 Run the linter once on the project root:
 
 ```bash
-npx tsuka check <dir> --format json      # or npx @pfaulabs/tsuka without the dev dependency
+npx @pfaulabs/tsuka check <dir> --format json
 korsai check <workspace> --format json
 kotachi check <build-root> --format json
 ./gradlew kotachiCheck                   # kotachi as a Gradle plugin
