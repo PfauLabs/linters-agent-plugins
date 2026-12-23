@@ -14,7 +14,7 @@ tsuka, korsai, kotachi and jakiri share one output contract, so the loop below w
 | `tsconfig.json` | tsuka | [references/tsuka.md](references/tsuka.md) |
 | `Cargo.toml` | korsai | [references/korsai.md](references/korsai.md) |
 | `settings.gradle(.kts)` or `build.gradle(.kts)` with Kotlin | kotachi | [references/kotachi.md](references/kotachi.md) |
-| `settings.gradle(.kts)` or `build.gradle(.kts)` with Java | jakiri | [references/jakiri.md](references/jakiri.md) |
+| `settings.gradle(.kts)`, `build.gradle(.kts)` or `pom.xml` with Java | jakiri | [references/jakiri.md](references/jakiri.md) |
 
 A repo with several languages gets one run per linter, each on its own project root. Read the reference file before the first run: it says how to invoke the tool and what is particular to it. If the linter is not installed and the reference file has no way to run it without installing, ask the user whether to install it, then follow this plugin's `setup` skill.
 
@@ -49,7 +49,7 @@ Close a finding with a real fix, a suppression with a true reason, or a question
 - moving code under a path the linter skips (`generated/`, `vendor/`, test directories), or marking it `@generated`;
 - looser types (`any`, `unknown`, `Any`) or casts that hide what the checker sees;
 - replacing a check that only a bug can fail (an index, an `unwrap`, a `!!`) with code that skips that case or takes a default: the bug goes quiet instead of away;
-- `--only`, `--ignore`, `--profile`, `--ignore-profile` or `--baseline` without the user asking, or an edit to `tsuka.toml`, kotachi's settings (`kotachi.toml`, or the `kotachi { }` block in `settings.gradle(.kts)`), jakiri's settings (`jakiri.toml`, or the `jakiri { }` block in `settings.gradle(.kts)`) or korsai's settings (`[workspace.metadata.korsai]` or `[package.metadata.korsai]` in any `Cargo.toml`, or `korsai.toml`);
+- `--only`, `--ignore`, `--profile`, `--ignore-profile` or `--baseline` without the user asking, or an edit to `tsuka.toml`, kotachi's settings (`kotachi.toml`, or the `kotachi { }` block in `settings.gradle(.kts)`), jakiri's settings (`jakiri.toml`, the `jakiri { }` block in `settings.gradle(.kts)`, or the Maven plugin's `<configuration>` and `-Djakiri.*` equivalents of these flags) or korsai's settings (`[workspace.metadata.korsai]` or `[package.metadata.korsai]` in any `Cargo.toml`, or `korsai.toml`);
 - a suppression whose reason is made up, vague ("needed", "intentional") or only restates the rule.
 
 If the honest fix is too big for now, say so and leave the finding open.

@@ -16,7 +16,7 @@ If the request names a linter (`tsuka`, `korsai`, `kotachi` or `jakiri`), set up
 | `tsconfig.json` | tsuka |
 | `Cargo.toml` | korsai |
 | `settings.gradle(.kts)` or `build.gradle(.kts)` with Kotlin | kotachi |
-| `settings.gradle(.kts)` or `build.gradle(.kts)` with Java | jakiri |
+| `settings.gradle(.kts)`, `build.gradle(.kts)` or `pom.xml` with Java | jakiri |
 
 If none of these files is there, tell the user that these linters cover TypeScript, Rust, Kotlin and Java, and stop.
 
@@ -29,7 +29,7 @@ For each linter, compare the installed version with the latest release:
 | tsuka | `npx tsuka --version` in the directory with the dev dependency | `npm view @pfaulabs/tsuka version` |
 | korsai, kotachi, jakiri | `<tool> --version` | `curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/PfauLabs/<tool>/releases/latest`, which ends in `/tag/v<version>` |
 
-For kotachi and jakiri, look in `settings.gradle(.kts)` first: if its `plugins { }` block applies `io.pfaulabs.kotachi` or `io.pfaulabs.jakiri`, that is the install, and the version there is the release it runs.
+For kotachi and jakiri, look in `settings.gradle(.kts)` first: if its `plugins { }` block applies `io.pfaulabs.kotachi` or `io.pfaulabs.jakiri`, that is the install, and the version there is the release it runs. On a Maven build, look for `jakiri-maven-plugin` or `jakiri-maven4-plugin` in the root `pom.xml` in the same way.
 
 - Not installed: install it (step 3).
 - Older than the latest release: if the user asked to update, update it (step 4). Otherwise tell the user both versions and ask once, for every linter that is behind, whether to update.
@@ -71,16 +71,31 @@ The Gradle plugin is the better install: the whole team and CI run the version t
 
 ### jakiri
 
-jakiri needs JDK 21 or newer and a Gradle build: if `java -version` fails or reports an older JDK, tell the user and skip jakiri.
+jakiri needs JDK 21 or newer: if `java -version` fails or reports an older JDK, tell the user and skip jakiri.
 
-Like kotachi, the Gradle plugin (`io.pfaulabs.jakiri` in `settings.gradle(.kts)`, compatible with Configuration Cache and Isolated Projects) is the preferred install; ask before editing `settings.gradle(.kts)`, or install the command-line tool below (`brew install PfauLabs/tap/jakiri` or `install.sh`).
+On a Gradle build, as with kotachi, the Gradle plugin (`io.pfaulabs.jakiri` in `settings.gradle(.kts)`, compatible with Configuration Cache and Isolated Projects) is the preferred install; ask before editing `settings.gradle(.kts)`, or install the command-line tool below (`brew install PfauLabs/tap/jakiri` or `install.sh`).
+
+On a Maven build (`pom.xml` and no Gradle files), use the Maven plugin: `io.pfaulabs:jakiri-maven-plugin` for Maven 3.9 or newer, `io.pfaulabs:jakiri-maven4-plugin` for Maven 4 (`mvn --version`). The command-line tool does not read `pom.xml`. The plugin runs without an install, so ask the user once: add it to the root `pom.xml`, so that `mvn verify` runs it for the whole team and CI, or leave `pom.xml` alone and call the goal by its full name? To add it, put this into `<build><plugins>`, with the latest version from step 2:
+
+```xml
+<plugin>
+  <groupId>io.pfaulabs</groupId>
+  <artifactId>jakiri-maven-plugin</artifactId>
+  <version><!-- latest version --></version>
+  <executions>
+    <execution>
+      <goals><goal>check</goal></goals>
+    </execution>
+  </executions>
+</plugin>
+```
 
 ### korsai, and kotachi / jakiri without the plugin
 
 - With Homebrew: `brew install PfauLabs/tap/korsai`, `brew install PfauLabs/tap/kotachi` or `brew install PfauLabs/tap/jakiri`.
 - Without it (macOS and Linux): `curl -LsSf https://github.com/PfauLabs/<korsai|kotachi|jakiri>/releases/latest/download/install.sh | sh`. The installer links the tool into `~/.local/bin`. If that directory is not on the `PATH`, call `~/.local/bin/<tool>` for now and tell the user which line to add to their shell profile.
 - With Nix (korsai and tsuka, backed by `pfaulabs.cachix.org`): `nix run github:PfauLabs/korsai -- check .` or `nix profile install github:PfauLabs/korsai` (same for `tsuka`). On NixOS, prefer Nix over `install.sh`.
-- On Windows (korsai), in PowerShell: `irm https://github.com/PfauLabs/korsai/releases/latest/download/install.ps1 | iex`. It installs into `%LOCALAPPDATA%\korsai` and adds that install to the user `PATH`, which a new terminal picks up.
+- On Windows (korsai and jakiri), in PowerShell: `irm https://github.com/PfauLabs/<korsai|jakiri>/releases/latest/download/install.ps1 | iex`. It installs into `%LOCALAPPDATA%\<tool>` and adds that install to the user `PATH`, which a new terminal picks up.
 - If none of the above works because the tool has no release for this platform, tell the user and skip it.
 
 korsai ships prebuilt for macOS (arm64, x64), Linux with glibc 2.28 or newer (x64, arm64), and Windows (x64), and carries its own `rustc`, so the project needs no nightly toolchain. On Alpine (musl) there is no prebuilt korsai: tell the user and skip it. kotachi runs wherever the JDK does, and Android builds need the Android SDK (`ANDROID_HOME`), as Gradle itself does.
@@ -88,7 +103,7 @@ korsai ships prebuilt for macOS (arm64, x64), Linux with glibc 2.28 or newer (x6
 ## 4. Update
 
 - tsuka: install `@pfaulabs/tsuka@latest` with the command from the table in step 3, such as `npm install -D @pfaulabs/tsuka@latest`. A `^0.x` range in `package.json` never reaches the next minor version, so `npm update` is not enough.
-- kotachi or jakiri as a Gradle plugin: change the version in `settings.gradle(.kts)`.
+- kotachi or jakiri as a Gradle plugin: change the version in `settings.gradle(.kts)`. jakiri as a Maven plugin: change it in `pom.xml`.
 - korsai, kotachi and jakiri: if `brew list <tool>` succeeds, run `brew update && brew upgrade PfauLabs/tap/<tool>`. Otherwise run the installer from step 3 again. It replaces its earlier install.
 
 Before you cross a minor version, such as 0.2 to 0.3, read the `Changed` section of the new releases at `https://github.com/PfauLabs/<tool>/releases`. If the project's scripts or CI use a flag or an output field that changed, tell the user what to adjust.
@@ -104,9 +119,10 @@ kotachi check <build-root> --format json
 ./gradlew kotachiCheck                   # kotachi as a Gradle plugin
 jakiri check <build-root> --format json
 ./gradlew jakiriCheck                    # jakiri as a Gradle plugin
+mvn io.pfaulabs:jakiri-maven-plugin:<version>:check   # jakiri on Maven 3.9+, jakiri-maven4-plugin on Maven 4
 ```
 
-- Exit `0` or `1`: the setup works. `1` only means there are findings. Through Gradle, `kotachi found problems` or `jakiri check failed with exit code 1` fail the build the same way and also mean the setup works.
+- Exit `0` or `1`: the setup works. `1` only means there are findings. Through Gradle, `kotachi found problems` or `jakiri check failed with exit code 1` fail the build the same way and also mean the setup works. Maven says `jakiri check failed with findings (exit code 1)` for findings and `jakiri execution failed (exit code 2)` when jakiri could not run.
 - Exit `2`: the tool could not run. Read stderr. For korsai, kotachi and jakiri this is usually a build that does not compile, and their first run takes about as long as a build. Fix what is in the way if it is part of the setup. If the project itself is broken, tell the user and stop.
 
 Do not fix findings here.
@@ -118,4 +134,4 @@ Tell the user, in a few lines:
 - which linters you installed or updated, the versions (from and to, for an update), and where (dev dependency, Gradle plugin, Homebrew, `~/.local/bin`);
 - how many findings the first run reported, grouped by rule;
 - that the `lint` skill of this plugin works through them (`/deslop-linters:lint` in Claude Code);
-- if an existing codebase has many findings: a baseline (`--write-baseline <file>`, `--write-baseline=<file>` for `kotachiCheck` and `jakiriCheck`) accepts the current ones, so that only new findings fail. Write one only if the user says so.
+- if an existing codebase has many findings: a baseline (`--write-baseline <file>`, `--write-baseline=<file>` for `kotachiCheck` and `jakiriCheck`, the `baseline` goal with Maven) accepts the current ones, so that only new findings fail. Write one only if the user says so.

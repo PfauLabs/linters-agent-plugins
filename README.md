@@ -51,7 +51,7 @@ agy plugin install https://github.com/PfauLabs/linters-agent-plugins
 |---|---|
 | `/deslop-linters:setup` | `$deslop-linters:setup` |
 
-The agent finds the languages in the project, installs each linter it needs (tsuka as a dev dependency, kotachi and jakiri as Gradle plugins if you agree to the change in `settings.gradle.kts`, or korsai, kotachi and jakiri with Homebrew or their installer) and runs it once. `/deslop-linters:setup tsuka` (`$deslop-linters:setup tsuka` in Codex) sets up one linter.
+The agent finds the languages in the project, installs each linter it needs (tsuka as a dev dependency, kotachi and jakiri as Gradle plugins if you agree to the change in `settings.gradle.kts`, jakiri as a Maven plugin on Maven builds, or korsai, kotachi and jakiri with Homebrew or their installer) and runs it once. `/deslop-linters:setup tsuka` (`$deslop-linters:setup tsuka` in Codex) sets up one linter.
 
 Run it again later to update. It compares each install with the latest release and asks before it updates.
 
