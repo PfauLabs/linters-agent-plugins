@@ -1,11 +1,11 @@
 {
   "name": "deslop-linters",
   "displayName": "Deslop Linters",
-  "version": "0.2.8",
-  "description": "Run the Pfau Labs linters (tsuka for TypeScript, korsai for Rust, kotachi for Kotlin, jakiri for Java) and fix what they find.",
+  "version": "0.3.0",
+  "description": "Run the Pfau Labs linters (tsuka for TypeScript, korsai for Rust, kotachi for Kotlin, jakiri for Java, gokage for Go) and fix what they find.",
   "author": { "name": "Pfau Labs", "url": "https://github.com/PfauLabs" },
   "homepage": "https://github.com/PfauLabs/linters-agent-plugins",
   "repository": "https://github.com/PfauLabs/linters-agent-plugins",
   "license": "MIT",
-  "keywords": ["lint", "typescript", "rust", "kotlin", "java", "ai-slop"]
+  "keywords": ["lint", "typescript", "rust", "kotlin", "java", "go", "ai-slop"]
 }

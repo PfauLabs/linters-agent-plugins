@@ -12,3 +12,6 @@ contact_links:
   - name: False positive in jakiri (Java)
     url: https://github.com/PfauLabs/jakiri/issues/new?template=false-positive.yml
     about: jakiri reports code that is fine.
+  - name: False positive in gokage (Go)
+    url: https://github.com/PfauLabs/gokage/issues/new?template=false-positive.yml
+    about: gokage reports code that is fine.
