@@ -7,10 +7,11 @@
   <a href="https://github.com/PfauLabs/korsai/releases/latest"><img src="https://img.shields.io/github/v/release/PfauLabs/korsai?label=korsai" alt="korsai release"></a>
   <a href="https://github.com/PfauLabs/kotachi/releases/latest"><img src="https://img.shields.io/github/v/release/PfauLabs/kotachi?label=kotachi" alt="kotachi release"></a>
   <a href="https://github.com/PfauLabs/jakiri/releases/latest"><img src="https://img.shields.io/github/v/release/PfauLabs/jakiri?label=jakiri" alt="jakiri release"></a>
+  <a href="https://github.com/PfauLabs/gokage/releases/latest"><img src="https://img.shields.io/github/v/release/PfauLabs/gokage?label=gokage" alt="gokage release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-The `deslop-linters` plugin teaches Claude Code, Codex and Antigravity to run the Pfau Labs whole-program linters and fix what they find: [tsuka](https://github.com/PfauLabs/tsuka) for TypeScript, [korsai](https://github.com/PfauLabs/korsai) for Rust, [kotachi](https://github.com/PfauLabs/kotachi) for Kotlin and [jakiri](https://github.com/PfauLabs/jakiri) for Java.
+The `deslop-linters` plugin teaches Claude Code, Codex and Antigravity to run the Pfau Labs whole-program linters and fix what they find: [tsuka](https://github.com/PfauLabs/tsuka) for TypeScript, [korsai](https://github.com/PfauLabs/korsai) for Rust, [kotachi](https://github.com/PfauLabs/kotachi) for Kotlin, [jakiri](https://github.com/PfauLabs/jakiri) for Java and [gokage](https://github.com/PfauLabs/gokage) for Go.
 
 ## Get started
 
@@ -51,13 +52,13 @@ agy plugin install https://github.com/PfauLabs/linters-agent-plugins
 |---|---|
 | `/deslop-linters:setup` | `$deslop-linters:setup` |
 
-The agent finds the languages in the project, installs each linter it needs (tsuka as a dev dependency, kotachi and jakiri as Gradle plugins if you agree to the change in `settings.gradle.kts`, jakiri as a Maven plugin on Maven builds, or korsai, kotachi and jakiri with Homebrew or their installer) and runs it once. `/deslop-linters:setup tsuka` (`$deslop-linters:setup tsuka` in Codex) sets up one linter.
+The agent finds the languages in the project, installs each linter it needs (tsuka as a dev dependency, kotachi and jakiri as Gradle plugins if you agree to the change in `settings.gradle.kts`, jakiri as a Maven plugin on Maven builds, or korsai, kotachi, jakiri and gokage with Homebrew or their installer) and runs it once. `/deslop-linters:setup tsuka` (`$deslop-linters:setup tsuka` in Codex) sets up one linter.
 
 Run it again later to update. It compares each install with the latest release and asks before it updates.
 
 ### 3. Keep coding
 
-After the agent changes TypeScript, Rust, Kotlin or Java code, it runs the linter and works through the findings without being asked. To run it yourself:
+After the agent changes TypeScript, Rust, Kotlin, Java or Go code, it runs the linter and works through the findings without being asked. To run it yourself:
 
 | Claude Code, Antigravity | Codex |
 |---|---|

@@ -6,7 +6,7 @@
     {
       "name": "deslop-linters",
       "source": "./",
-      "description": "Run the Pfau Labs linters (tsuka for TypeScript, korsai for Rust, kotachi for Kotlin, jakiri for Java) and fix what they find."
+      "description": "Run the Pfau Labs linters (tsuka for TypeScript, korsai for Rust, kotachi for Kotlin, jakiri for Java, gokage for Go) and fix what they find."
     }
   ]
 }
